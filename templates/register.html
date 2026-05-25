@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="auth-box">
+
+        <h1>Create Account</h1>
+
+        <form method="POST">
+
+            <input 
+    type="text"
+    name="name"
+    placeholder="Enter your name"
+    pattern="[A-Za-z ]{3,}"
+    title="Name should contain only letters and minimum 3 characters"
+    required
+>
+
+<input 
+    type="email"
+    name="email"
+    placeholder="Enter your email"
+    required
+>
+
+<input 
+    type="password"
+    name="password"
+    placeholder="Create password"
+    minlength="6"
+    required
+>
+
+<button type="submit">
+        Register
+    </button>
+
+
+        </form>
+
+        <p style="
+            margin-top:20px;
+            text-align:center;
+            color:#64748b;
+        ">
+            Already have an account?
+
+            <a 
+                href="/login"
+                style="
+                    color:#2563eb;
+                    text-decoration:none;
+                    font-weight:600;
+                "
+            >
+                Login
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

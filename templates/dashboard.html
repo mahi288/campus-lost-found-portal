@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add-item">Add Item</a>
+        <a href="/search">Search</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <div class="dashboard-header">
+
+        <div>
+            <h1>Lost & Found Dashboard</h1>
+
+            <p>
+                Manage lost and found items inside your campus.
+            </p>
+        </div>
+
+        <a href="/add-item" class="add-btn">
+            + Add New Item
+        </a>
+
+    </div>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h2>{{ items|length }}</h2>
+            <p>Total Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>24/7</h2>
+            <p>Portal Access</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Campus</h2>
+            <p>Secure System</p>
+        </div>
+
+    </div>
+
+    <div class="items-grid">
+
+        {% for item in items %}
+
+        <div class="item-card">
+
+            <div class="item-top">
+
+                <span class="category">
+                    {{ item[3] }}
+                </span>
+
+                <span class="status">
+                    {{ item[4] }}
+                </span>
+
+            </div>
+
+            <h2>{{ item[1] }}</h2>
+
+            <p>{{ item[2] }}</p>
+
+            <div class="location">
+                📍 {{ item[6] }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

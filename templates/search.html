@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Items</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add-item">Add Item</a>
+        <a href="/search">Search</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <div class="dashboard-header">
+
+        <div>
+            <h1>Search Items</h1>
+
+            <p>
+                Find lost or found items quickly.
+            </p>
+        </div>
+
+    </div>
+
+   <div class="search-bar">
+
+    <input 
+        type="text"
+        id="searchInput"
+        placeholder="Search by item name, category or location..."
+    >
+
+    <button id="searchBtn">
+        Search
+    </button>
+
+</div>
+
+    <div class="items-grid" id="itemsContainer">
+
+        {% for item in items %}
+
+        <div class="item-card">
+
+            <div class="item-top">
+
+                <span class="category">
+                    {{ item[3] }}
+                </span>
+
+                <span class="status">
+                    {{ item[4] }}
+                </span>
+
+            </div>
+
+            <h2>{{ item[1] }}</h2>
+
+            <p>{{ item[2] }}</p>
+
+            <div class="location">
+                📍 {{ item[6] }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+
+const searchInput = document.getElementById("searchInput");
+
+const searchBtn = document.getElementById("searchBtn");
+
+const noResults = document.getElementById("noResults");
+
+function searchItems(){
+
+    let filter = searchInput.value.toLowerCase();
+
+    let cards = document.querySelectorAll(".item-card");
+
+    let found = false;
+
+    cards.forEach(card => {
+
+        let text = card.textContent.toLowerCase();
+
+        if(text.includes(filter)){
+
+            card.style.display = "";
+
+            found = true;
+
+        }
+        else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    if(found){
+        noResults.style.display = "none";
+    }
+    else{
+        noResults.style.display = "block";
+    }
+
+}
+
+searchBtn.addEventListener("click", searchItems);
+
+searchInput.addEventListener("keyup", function(event){
+
+    if(event.key === "Enter"){
+        searchItems();
+    }
+
+});
+
+</script>
+
+<p id="noResults" style="
+    display:none;
+    text-align:center;
+    margin-top:30px;
+    color:#64748b;
+    font-size:18px;
+    font-weight:500;
+">
+    No matching items found.
+</p>
+</body>
+</html>
